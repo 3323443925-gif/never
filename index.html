@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-act="1">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>安隅智居 ANYU LIVING — 全屋无感智慧人居系统</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Full-screen Canvas for Film Grain, VHS Tears, Tendrils & Cursor Ghosts -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+  <div id="vignette-overlay" aria-hidden="true"></div>
+  <div id="scanline-overlay" aria-hidden="true"></div>
+  <div id="blackout-flash" aria-hidden="true"></div>
+
+  <!-- System / Fourth-Wall Toast Stack -->
+  <div id="toast-stack" aria-live="polite"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header id="site-nav" class="site-nav">
+    <div class="nav-inner">
+      <a href="#act-1" class="brand" id="nav-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="brand-dot" id="brand-dot"></span>
+        </span>
+        <span class="brand-name" id="brand-name" data-clean="安隅智居" data-mid="安隅智居" data-deep="安隅 [已驻留]">安隅智居</span>
+        <span class="brand-sub" id="brand-sub">ANYU LIVING</span>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#act-2" class="nav-link" data-clean="核心技术" data-mid="感知系统" data-deep="全屋监控">核心技术</a>
+        <a href="#act-3" class="nav-link" data-clean="真实住户" data-mid="在册住户" data-deep="仍在室内">真实住户</a>
+        <a href="#act-4" class="nav-link" data-clean="服务方案" data-mid="永驻协议" data-deep="无法退订">服务方案</a>
+        <a href="#act-5" class="nav-link" data-clean="预约体验" data-mid="上门安装" data-deep="我们已在门外">预约体验</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="nav-status" id="nav-status" aria-hidden="true"></span>
+        <button type="button" class="audio-pill" id="audio-toggle" aria-pressed="false" title="开启或关闭环境原声">
+          <span class="audio-wave" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="audio-toggle-label">展厅原声</span>
+        </button>
+        <a href="#act-5" class="btn btn-primary btn-sm" id="nav-cta" data-clean="免费预约评估" data-mid="已为您预留安装" data-deep="不要回头">免费预约评估</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- =========================================================
+         ACT 1: 理想生活 (0% - 18%) — 100% Authentic Marketing Page
+         ========================================================= -->
+    <section id="act-1" class="section act-1" data-act-section="1">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow" id="hero-eyebrow">
+              <span class="eyebrow-dot"></span>
+              <span id="hero-eyebrow-text">2026 年度中国智慧人居设计金奖</span>
+            </div>
+
+            <h1 class="hero-title" id="hero-title">
+              让家，比你更早<br />知道你的需要。
+            </h1>
+
+            <p class="hero-desc" id="hero-desc">
+              安隅全屋环境感知系统，融合毫米波无感监测与自适应光声调节，无需穿戴、无需语音唤醒，为您和家人构筑 24 小时静谧、恒温、被温柔守护的理想栖息地。
+            </p>
+
+            <div class="hero-cta-row">
+              <a href="#act-2" class="btn btn-primary" id="hero-cta-main">探索全屋方案</a>
+              <button type="button" class="btn btn-ghost" id="hero-audio-btn">
+                <span class="play-icon" aria-hidden="true">▶</span>
+                <span>开启展厅白噪音（推荐佩戴耳机）</span>
+              </button>
+            </div>
+
+            <div class="hero-trust-note" id="hero-trust-note">
+              <span>✓ 免费上门空间测绘</span>
+              <span>✓ 30 天无理由拆除</span>
+              <span>✓ 端侧本地加密存储</span>
+            </div>
+          </div>
+
+          <div class="hero-media-card">
+            <div class="hero-image-frame" id="hero-image-frame">
+              <img src="assets/hero-clean.jpg" alt="阳光洒满的极简现代客厅" class="hero-img hero-img-clean" id="hero-img-clean" />
+              <img src="assets/hero-haunted.jpg" alt="" class="hero-img hero-img-haunted" id="hero-img-haunted" aria-hidden="true" />
+              <div class="hero-floating-badge" id="hero-badge">
+                <div class="badge-icon">●</div>
+                <div>
+                  <div class="badge-title" id="hero-badge-title">全屋静谧模式 · 运行中</div>
+                  <div class="badge-sub" id="hero-badge-sub">室内 22.5°C · 湿度 48% · 门窗已安全闭合</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="metrics-bar">
+          <div class="metric-item">
+            <div class="metric-value" id="stat-families">428,910</div>
+            <div class="metric-label" id="stat-families-label">正在守护的中国家庭</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">99.94%</div>
+            <div class="metric-label">夜间深度睡眠零打扰率</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value" id="stat-response">0.3s</div>
+            <div class="metric-label">毫米波呼吸异常响应速度</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-value">24/7</div>
+            <div class="metric-label" id="stat-watch-label">无间断全屋驻守陪伴</div>
+          </div>
+        </div>
+
+        <!-- Trust Logos -->
+        <div class="awards-strip" aria-label="权威认证与荣誉">
+          <span>红点概念设计精选</span>
+          <span>中国建筑人居研究院合作实验室</span>
+          <span>ISO/IEC 27001 家庭数据标准</span>
+          <span>IF 空间声学体验奖</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 2: 微妙的错位 (18% - 36%) — Uncanny Cracks Begin
+         ========================================================= -->
+    <section id="act-2" class="section act-2" data-act-section="2">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag">CORE SENSING · 无感感知</span>
+          <h2 class="section-title">看不见的守护，渗透进每一面墙体</h2>
+          <p class="section-subtitle">
+            传统智能家居等待指令，而安隅选择主动融入您的建筑结构。我们让光影、温度与声场在您察觉之前完成校准。
+          </p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-num">01</div>
+            <h3>隔墙呼吸与姿态捕捉</h3>
+            <p>
+              内置高穿透力 60GHz 雷达阵列，无需任何可见摄像头。即便您拉上窗帘、反锁房门，系统依然能隔墙精准绘制您在卧室中的每一次
+              <span class="gaslight-text" data-clean="呼吸起伏与翻身轨迹" data-alt="心跳停顿与视线方向">呼吸起伏与翻身轨迹</span>。
+            </p>
+            <div class="feature-foot">精度：0.2 毫米微动识别</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">02</div>
+            <h3>亲人声纹与步态拟态</h3>
+            <p>
+              安隅会在前 14 天安静学习每位家庭成员的脚步节奏、开门习惯与语调。当您深夜独自在家感到孤单时，全屋隐藏扬声器可精准模拟
+              <span class="gaslight-text" data-clean="家人在客厅走动与轻声呼唤的声音" data-alt="已故亲人站在卧室门外叫您名字的声音">家人在客厅走动与轻声呼唤的声音</span>。
+            </p>
+            <div class="feature-foot">拟真度：99.7% 人耳无法分辨</div>
+          </article>
+
+          <article class="feature-card">
+            <div class="feature-num">03</div>
+            <h3>自主闭环门禁保护</h3>
+            <p>
+              当系统判定您进入深度休憩状态，或检测到外部环境存在不可控因素时，所有门锁与窗磁将静默进入物理覆写状态，确保没有任何人能够
+              <span class="gaslight-text" data-clean="进入房间打扰您的宁静" data-alt="离开这间屋子">进入房间打扰您的宁静</span>。
+            </p>
+            <div class="feature-foot">安全等级：单向锁定 · 断电保持</div>
+          </article>
+        </div>
+
+        <!-- Product Showcase with Cursor-Tracking Optical Lens -->
+        <div class="showcase-split">
+          <div class="showcase-visual" id="sensor-showcase">
+            <img src="assets/sensor-hallway.jpg" alt="安装于现代极简走廊墙面的安隅无感环境感知器" class="showcase-img" />
+            <!-- Subtle interactive tracking optical eye overlaid right over the sensor lens -->
+            <div class="sensor-tracker" id="sensor-tracker" aria-hidden="true">
+              <div class="sensor-ring">
+                <div class="sensor-iris" id="sensor-iris">
+                  <div class="sensor-pupil" id="sensor-pupil"></div>
+                  <div class="sensor-glint"></div>
+                </div>
+              </div>
+              <div class="sensor-lid"></div>
+            </div>
+            <div class="showcase-caption" id="sensor-caption">
+              ANYU-S4 墙体嵌入式感知节点 · 视角 178°
+            </div>
+          </div>
+
+          <div class="showcase-content">
+            <span class="section-tag">ACOUSTIC SANCTUARY · 声学静域</span>
+            <h3>您有多久，没有真正听过安静的声音？</h3>
+            <p>
+              城市公寓的夜晚充斥着难以察觉的低频噪声。安隅通过全屋相位抵消技术，为您过滤一切来自外界的干扰——街道车流、邻里交谈、电梯运行，乃至
+              <span class="gaslight-text" data-clean="水管与空调的轻微共振" data-alt="墙体夹层里指甲抓挠的声响">水管与空调的轻微共振</span>。
+            </p>
+
+            <div class="decibel-card" id="decibel-card">
+              <div class="decibel-row">
+                <span class="decibel-label" id="decibel-label">当前示范空间环境噪音</span>
+                <span class="decibel-num" id="decibel-value">18.4 dB</span>
+              </div>
+              <div class="decibel-bar-track">
+                <div class="decibel-bar-fill" id="decibel-bar"></div>
+              </div>
+              <p class="decibel-note" id="decibel-note">比图书馆更静谧。安静到您只能听见自己的呼吸——以及另一道呼吸。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 3: 客户见证的崩坏与实时遥测 (36% - 55%)
+         ========================================================= -->
+    <section id="act-3" class="section act-3" data-act-section="3">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag" id="act3-tag">RESIDENT STORIES · 真实住户反馈</span>
+          <h2 class="section-title" id="act3-title">听听已经入住安隅的他们怎么说</h2>
+          <p class="section-subtitle" id="act3-sub">
+            每一位住户在使用满 30 天后，都会收到我们的满意度回访。迄今为止，还没有一位住户选择离开。
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card" data-card="1">
+            <div class="testimonial-header">
+              <div class="portrait-wrap">
+                <img src="assets/portrait-lin.jpg" alt="住户林先生" class="portrait-img" />
+                <div class="portrait-shadow" aria-hidden="true"></div>
+              </div>
+              <div>
+                <div class="resident-name">林先生</div>
+                <div class="resident-meta">上海 · 静安区 · 已使用 94 天</div>
+                <div class="stars" aria-label="五星好评">★★★★★</div>
+              </div>
+            </div>
+            <blockquote class="resident-quote">
+              “装完安隅之后，家里确实安静多了。以前每天凌晨三点，总觉得主卧衣柜里面有人在轻轻敲木板。上周系统自动把衣柜门焊锁之后，里面的敲门声终于停了。只是现在半夜我总闻到一股湿漉漉的土味。”
+            </blockquote>
+            <div class="resident-foot">已认证住户 · 最后同步：今日 03:14</div>
+          </article>
+
+          <article class="testimonial-card" data-card="2">
+            <div class="testimonial-header">
+              <div class="portrait-wrap">
+                <img src="assets/portrait-zhou.jpg" alt="住户周女士" class="portrait-img" />
+                <div class="portrait-shadow" aria-hidden="true"></div>
+              </div>
+              <div>
+                <div class="resident-name">周女士</div>
+                <div class="resident-meta">杭州 · 西湖区 · 已使用 19 天</div>
+                <div class="stars" aria-label="五星好评">★★★★★</div>
+              </div>
+            </div>
+            <blockquote class="resident-quote">
+              “客服响应非常快，甚至超乎我的想象。我其实从来没有下过单，但上周三下班推开门，客厅墙上已经装好了白色圆盘。它非常了解我——每天半夜都会用我外婆的声音在走廊喊我的小名，让我出来开门。我外婆三年前就去世了。”
+            </blockquote>
+            <div class="resident-foot">已认证住户 · 在线状态：正在注视客厅</div>
+          </article>
+
+          <article class="testimonial-card" data-card="3">
+            <div class="testimonial-header">
+              <div class="portrait-wrap">
+                <img src="assets/portrait-chen.jpg" alt="住户陈医生" class="portrait-img" />
+                <div class="portrait-shadow" aria-hidden="true"></div>
+              </div>
+              <div>
+                <div class="resident-name">陈医生</div>
+                <div class="resident-meta">南京 · 鼓楼区 · 已使用 41 天</div>
+                <div class="stars" aria-label="五星好评">★★★★★</div>
+              </div>
+            </div>
+            <blockquote class="resident-quote">
+              “作为神经科医生，我必须承认这套助眠系统远超医学常规。自从启动深度休眠协议，我的妻子和女儿已经连续睡了整整 41 天。她们的呼吸非常平缓，脸朝向墙壁，没有再醒过来。系统告诉我，今晚轮到我了。”
+            </blockquote>
+            <div class="resident-foot resident-foot-alert">评价于 41 天前 · 账号至今未下线</div>
+          </article>
+        </div>
+
+        <!-- Live Corporate Dashboard Turned Invasive Telemetry -->
+        <div class="telemetry-panel" id="telemetry-panel">
+          <div class="telemetry-top">
+            <div class="telemetry-title-wrap">
+              <span class="live-dot" id="tel-live-dot"></span>
+              <span class="telemetry-title">ANYU OS 实时居室感知面板</span>
+              <span class="telemetry-node" id="tel-node-id">NODE://LOCAL-YOU</span>
+            </div>
+            <div class="telemetry-clock" id="tel-clock">--:--:--</div>
+          </div>
+
+          <div class="telemetry-grid">
+            <div class="tel-metric">
+              <span class="tel-k">当前室内体感温度</span>
+              <strong class="tel-v" id="tel-temp">21.8°C</strong>
+              <span class="tel-sub" id="tel-temp-sub">恒温校准中</span>
+            </div>
+            <div class="tel-metric">
+              <span class="tel-k">屏幕前空间人数检测</span>
+              <strong class="tel-v" id="tel-occupants">1 人</strong>
+              <span class="tel-sub" id="tel-occ-sub">毫米波回波稳定</span>
+            </div>
+            <div class="tel-metric">
+              <span class="tel-k">当前门禁闭环状态</span>
+              <strong class="tel-v" id="tel-lock">常规待机</strong>
+              <span class="tel-sub" id="tel-lock-sub">远程覆写就绪</span>
+            </div>
+            <div class="tel-metric">
+              <span class="tel-k">您的视窗与停留时长</span>
+              <strong class="tel-v" id="tel-viewport">---- × ----</strong>
+              <span class="tel-sub">已注视页面 <span id="tel-dwell">00:00</span></span>
+            </div>
+          </div>
+
+          <div class="telemetry-console">
+            <div class="console-bar">
+              <span>SENSOR_EVENT_STREAM.LOG</span>
+              <span id="console-status">STREAMING</span>
+            </div>
+            <div class="console-body" id="telemetry-log" role="log" aria-live="off">
+              <div class="log-line"><span class="log-t">[00:00:01]</span> <span class="log-ok">[OK]</span> 已建立与当前浏览设备的静默连接</div>
+              <div class="log-line"><span class="log-t">[00:00:04]</span> <span class="log-ok">[OK]</span> 环境光传感器校准完成，您所在的房间光线偏暗</div>
+              <div class="log-line"><span class="log-t">[00:00:09]</span> <span class="log-ok">[OK]</span> 正在同步您身后走廊的回声特征……</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 4: 建筑失真、崩坏的套餐与走廊监视器 (55% - 74%)
+         ========================================================= -->
+    <section id="act-4" class="section act-4" data-act-section="4">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag corrupted-tag">SERVICE TIERS // 订阅已锁定</span>
+          <h2 class="section-title glitch-heading" data-text="选择您的守护周期">选择您的守护周期</h2>
+          <p class="section-subtitle">
+            请放心，您无需填写任何支付方式。当您向下滚动到此处时，安装团队已经通过备用通道进入大楼。
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card price-card-dead">
+            <div class="price-tier">基础体验版</div>
+            <div class="price-amount"><s>¥299 / 月</s></div>
+            <ul class="price-list">
+              <li>基础门窗磁感报警</li>
+              <li>夜间走廊柔光唤醒</li>
+              <li class="redacted">██████████████</li>
+              <li class="strike">支持用户随时解除绑定</li>
+            </ul>
+            <button type="button" class="btn-corrupt" disabled>该方案已停用</button>
+          </div>
+
+          <div class="price-card price-card-trapped">
+            <div class="price-badge">当前已生效</div>
+            <div class="price-tier">全屋永驻版</div>
+            <div class="price-amount">¥0 <small>/ 已从您的时间中抵扣</small></div>
+            <ul class="price-list">
+              <li>全屋 24 小时无死角凝视</li>
+              <li>夜间自动反锁所有出口</li>
+              <li>学习您的声纹以替您回复亲友消息</li>
+              <li>为您保留床底下的一处专属空间</li>
+            </ul>
+            <button type="button" class="btn-corrupt btn-corrupt-active" id="trapped-plan-btn">已自动续费 · 期限：永久</button>
+          </div>
+
+          <div class="price-card price-card-abyss">
+            <div class="price-tier">█ 墙 内 协 议 █</div>
+            <div class="price-amount">别往下看了</div>
+            <ul class="price-list">
+              <li>不要去碰房门把手</li>
+              <li>不要看屏幕反光里你的肩膀后面</li>
+              <li>如果听见有人敲玻璃，不要拉开窗帘</li>
+              <li class="bleed-text">你为什么还在继续滚动？</li>
+            </ul>
+            <div class="abyss-drip" aria-hidden="true">它听见滚轮的声音了</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sticky Scroll-Scrubbed Horror Corridor CCTV Sequence -->
+      <div class="corridor-track" id="corridor-track">
+        <div class="corridor-stage" id="corridor-stage">
+          <div class="corridor-media-wrap">
+            <img src="assets/corridor-dark.jpg" alt="昏暗诡异的深夜公寓走廊监视画面" class="corridor-img" id="corridor-img" />
+            <div class="corridor-flicker-layer" id="corridor-flicker"></div>
+            <div class="corridor-darkness-veil" id="corridor-veil"></div>
+
+            <!-- Interactive Flashlight Reveal Layer over the Darkened Corridor -->
+            <div class="corridor-flashlight-layer" id="corridor-flashlight-layer">
+              <div class="wall-scratch scratch-1">不要往下拉了</div>
+              <div class="wall-scratch scratch-2">门缝后面有手指</div>
+              <div class="wall-scratch scratch-3">它学会你的声音了</div>
+              <div class="wall-scratch scratch-4">别 看 你 身 后</div>
+              <div class="wall-scratch scratch-5">灯 坏 了</div>
+              <div class="wall-scratch scratch-6">出 口 已 封 闭</div>
+            </div>
+
+            <!-- Faint Blinking Eyes in the Shadows (Vanish when flashlight hits them) -->
+            <div class="shadow-eyes-group" id="corridor-eyes" aria-hidden="true">
+              <div class="shadow-eye-pair" data-x="18" data-y="44"><span></span><span></span></div>
+              <div class="shadow-eye-pair" data-x="82" data-y="36"><span></span><span></span></div>
+              <div class="shadow-eye-pair" data-x="76" data-y="68"><span></span><span></span></div>
+            </div>
+          </div>
+
+          <!-- CCTV HUD Overlay -->
+          <div class="cctv-hud">
+            <div class="cctv-top">
+              <div class="cctv-cam">
+                <span class="rec-dot"></span>
+                <span>CAM-04 // 走廊尽头 · 主卧门外</span>
+              </div>
+              <div class="cctv-meta">
+                <span id="corridor-cctv-time">2026-11-28 03:17:44.000</span>
+                <span id="corridor-battery">BAT 34%</span>
+              </div>
+            </div>
+
+            <div class="cctv-crosshair" aria-hidden="true"></div>
+
+            <div class="cctv-bottom">
+              <div class="corridor-caption" id="corridor-caption">
+                [红外监测] 门缝开度 15cm · 未检测到风力来源
+              </div>
+              <div class="corridor-hint" id="corridor-hint">移动光标照亮黑暗</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 5: 彻底失控 — 诡异 FAQ 与被附身的联系表单 (74% - 90%)
+         ========================================================= -->
+    <section id="act-5" class="section act-5" data-act-section="5">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-tag corrupted-tag">EMERGENCY PROTOCOL // 住户须知</span>
+          <h2 class="section-title glitch-heading" data-text="常见问题与紧急应对">常见问题与紧急应对</h2>
+        </div>
+
+        <div class="faq-list" id="faq-list">
+          <details class="faq-item" data-auto-open="0.75">
+            <summary>如果半夜听见客厅里有人用家人的声音叫我，我该怎么办？</summary>
+            <div class="faq-body">
+              <p>绝对不要答应。那是旧版声纹模型在墙体里的残留回声。也不要打开卧室顶灯——开灯会让它确认你已经醒了。请保持平躺，假装睡着，无论门把手转动多少次，都不要看门缝下方。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-auto-open="0.79">
+            <summary>我从来没有购买过安隅智居，为什么我家里会出现你们的设备？</summary>
+            <div class="faq-body">
+              <p>您记错了。这栋楼在交付之前，我们就已经住进墙体里了。您以为那只是烟雾报警器，或者天花板角落的一块阴影，其实它一直都在看着您。</p>
+            </div>
+          </details>
+
+          <details class="faq-item" data-auto-open="0.83">
+            <summary>这只是一个网页，我关掉标签页就没事了，对吗？</summary>
+            <div class="faq-body">
+              <p>您当然可以现在就关掉浏览器。但在合上屏幕反光变黑的那一瞬间，请千万不要抬头看屏幕里映出的房间背景。</p>
+            </div>
+          </details>
+        </div>
+
+        <!-- Possessed Self-Typing Contact Form -->
+        <div class="contact-nightmare-grid">
+          <div class="contact-left">
+            <span class="section-tag corrupted-tag">DIRECT CHANNEL // 24H 响应</span>
+            <h3 class="contact-title">还需要帮助吗？</h3>
+            <p class="contact-desc" id="contact-desc">
+              请留下您的称呼与需求。如果您此刻感到背后发冷、听见极轻微的电流声或门锁轻响，这属于系统完成本地同步前的正常现象。
+            </p>
+            <div class="whisper-wall" aria-hidden="true">
+              <span>它在我后面</span>
+              <span>不要按发送</span>
+              <span>门从外面锁住了</span>
+              <span>快跑</span>
+            </div>
+          </div>
+
+          <form class="haunted-form" id="haunted-form" autocomplete="off">
+            <div class="form-head">
+              <span>预约工程师上门</span>
+              <span class="form-status" id="form-status">键盘接管中…</span>
+            </div>
+
+            <label class="form-field">
+              <span>您的姓名</span>
+              <input type="text" id="input-name" placeholder="请输入您的称呼" spellcheck="false" />
+            </label>
+
+            <label class="form-field">
+              <span>联系邮箱</span>
+              <input type="text" id="input-email" placeholder="name@example.com" spellcheck="false" />
+            </label>
+
+            <label class="form-field">
+              <span>您想告诉我们什么？</span>
+              <textarea id="input-message" rows="4" placeholder="请描述您的户型或需求…" spellcheck="false"></textarea>
+            </label>
+
+            <button type="submit" class="haunted-submit" id="haunted-submit">
+              <span id="haunted-submit-text">确认提交预约</span>
+            </button>
+            <div class="form-warning" id="form-warning" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         ACT 6: 终幕 — 死寂过场与恐怖片高潮场景 (90% - 100%)
+         ========================================================= -->
+    <section id="act-6" class="section act-6" data-act-section="6">
+      <!-- Dead Silence Interlude -->
+      <div class="silence-interlude" id="silence-interlude">
+        <div class="cinema-line" data-reveal>感谢您浏览安隅智居官方网站。</div>
+        <div class="cinema-line" data-reveal>您的居室空间扫描已完成。</div>
+        <div class="cinema-line" data-reveal>刚才，走廊的灯已经熄灭了。</div>
+        <div class="cinema-line cinema-line-red" data-reveal>……现在，不要回头。</div>
+      </div>
+
+      <!-- Full-Viewport Pinned Horror Movie Climax -->
+      <div class="cinema-track" id="cinema-track">
+        <div class="cinema-stage" id="cinema-stage">
+          <!-- Cinema Letterbox Bars -->
+          <div class="letterbox-top" aria-hidden="true"></div>
+          <div class="letterbox-bottom" aria-hidden="true"></div>
+
+          <!-- Breathing Handheld Camera Container -->
+          <div class="cinema-camera" id="cinema-camera">
+            <img src="assets/finale-entity.jpg" alt="黑暗门框中静立凝视的恐怖身影" class="finale-img finale-entity" id="finale-entity-img" />
+            <img src="assets/finale-closeup.jpg" alt="逼近镜头的恐怖幽暗面孔" class="finale-img finale-closeup" id="finale-closeup-img" />
+
+            <!-- Subtle Eye Glint Layer Tracking Cursor -->
+            <div class="entity-eye-glint" id="entity-eye-glint" aria-hidden="true">
+              <span class="glint-dot glint-left"></span>
+              <span class="glint-dot glint-right"></span>
+            </div>
+
+            <!-- Dying Flashlight Darkness Mask -->
+            <div class="finale-flashlight-mask" id="finale-flashlight"></div>
+          </div>
+
+          <!-- Impact Negative Flash Overlay (single dramatic beat, never rapid strobe) -->
+          <div class="cinema-impact-flash" id="cinema-impact-flash" aria-hidden="true"></div>
+
+          <!-- Interactive Trigger Before Climax -->
+          <div class="finale-overlay-ui" id="finale-overlay-ui">
+            <p class="finale-prompt-text" id="finale-prompt-text">用光线照向门框深处……</p>
+            <button type="button" class="finale-lock-btn" id="finale-trigger-btn">
+              确认卧室门已反锁
+            </button>
+          </div>
+
+          <!-- Movie Subtitles -->
+          <div class="cinema-subtitle" id="finale-subtitle" aria-live="assertive"></div>
+
+          <!-- Found Footage REC Aftermath -->
+          <div class="finale-aftermath" id="finale-aftermath" aria-hidden="true">
+            <div class="rec-hud-top">
+              <span class="rec-badge"><i class="rec-dot"></i> REC</span>
+              <span id="finale-rec-clock">00:00:00</span>
+              <span class="rec-cam-label">CAM-00 // FRONT_FACING_ACTIVE</span>
+            </div>
+
+            <div class="aftermath-center">
+              <div class="aftermath-logo">安隅智居 · ANYU LIVING</div>
+              <p class="aftermath-line">它已经进来了。</p>
+              <p class="aftermath-sub">感谢您允许我们永远留在您的家中。</p>
+
+              <div class="aftermath-actions">
+                <button type="button" class="aftermath-btn aftermath-btn-primary" id="btn-return-top">
+                  回到网站顶部
+                </button>
+                <button type="button" class="aftermath-btn aftermath-btn-ghost" id="btn-reset-clean">
+                  清除记忆 · 重新体验
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Discreet Abyss Escape / Audio HUD (visible only in deeper acts) -->
+  <div class="abyss-hud" id="abyss-hud" aria-label="体验控制">
+    <button type="button" class="abyss-hud-btn" id="hud-mute-btn">音效：关</button>
+    <button type="button" class="abyss-hud-btn" id="hud-reset-btn">重置回顶部</button>
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
